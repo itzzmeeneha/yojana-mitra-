@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+/* =================================
+   YOJANA MITRA - DESIGN FOUNDATION
+   ================================= */
+
+/* DESIGN CHOICES: You can customise these */
+:root {
+    --primary: #183B56;
+    --primary-light: #EAF1F5;
+    --accent: #52796F;
+    --background: #F7F6F2;
+    --surface: #FFFFFF;
+    --text: #243442;
+    --muted: #667784;
+    --border: #E2E7E9;
+
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(24, 59, 86, 0.06);
+}
+
+/* PAGE FOUNDATION */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+/* =================================
+   HEADER DESIGN
+   ================================= */
+
+header {
+    max-width: none;
+width: 100%;
+margin: 0;
+    padding: 35px 40px;
+    background: var(--primary);
+    color: white;
+    border-radius: 18px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 38px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.8px;
+}
+
+header p {
+    font-size: 19px;
+    margin: 0;
+    color: #E4EDF2;
+    line-height: 1.6;
+}
+
+/* =================================
+   MAIN APPLICATION LAYOUT
+   ================================= */
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* Common section spacing */
+main > section {
+    margin-bottom: 24px;
+}
+
+/* Language selector card */
+main > section:first-child {
+    background: var(--surface);
+    padding: 22px 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+label {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+select {
+    appearance: none;
+    padding: 12px 42px 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: white;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23183B56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    color: var(--text);
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Chat window */
+#chat {
+    min-height: 220px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Microphone button */
+#mic {
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 30px auto;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(24, 59, 86, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#mic:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* Photo upload */
+#photo {
+    display: block;
+    margin-top: 14px;
+    font-size: 16px;
+    max-width: 100%;
+}
+
+#photo::file-selector-button {
+    padding: 12px 18px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Verdict area */
+#verdict {
+    margin-top: 24px;
+}
+
+/* Share button */
+#share {
+    padding: 14px 24px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background: white;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#share:hover {
+    background: var(--primary-light);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    header {
+        padding: 26px 22px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    main > section:first-child {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #mic {
+        width: 145px;
+        height: 145px;
+    }
+}
+
+/* =================================
+   CHAT MESSAGE DESIGN
+   ================================= */
+
+#chat {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* Common message bubble */
+.bubble {
+    max-width: 80%;
+    width: fit-content;
+    padding: 15px 20px;
+    border-radius: 16px;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* User messages */
+.bubble.user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* Mitra messages */
+.bubble.bot {
+    align-self: flex-start;
+    background: var(--primary-light);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+}
+
+/* Thinking message */
+.bubble.thinking {
+    align-self: flex-start;
+    background: #F0F1ED;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* =================================
+   DOCUMENT UPLOAD CARD
+   ================================= */
+
+.document-card,
+.family-card {
+    background: var(--surface);
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+.document-card h2,
+.family-card h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    color: var(--primary);
+    margin: 0 0 10px;
+}
+
+.document-card p,
+.family-card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+/* Hide the browser's default file chooser */
+#photo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+/* Custom upload button */
+.upload-button {
+    display: inline-block;
+    padding: 14px 22px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.upload-button:hover {
+    background: #DCE8EE;
+}
+
+.document-card:focus-within .upload-button {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =================================
+   FAMILY SHARING CARD
+   ================================= */
+
+#share {
+    padding: 14px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#share:hover {
+    background: var(--accent);
+}
+
+/* Verdict spacing */
+#verdict {
+    margin-bottom: 24px;
+}
+
+/* Welcome message with shield illustration */
+#welcome-message {
+    max-width: 100%;
+    width: 100%;
+}
+
+.welcome-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.welcome-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.welcome-text h3 {
+    margin-top: 0;
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+}
+
+.welcome-text p {
+    margin-bottom: 0;
+}
+
+.welcome-icon {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #DCE8EE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .welcome-content {
+        gap: 12px;
+    }
+
+    .welcome-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .welcome-icon svg {
+        width: 52px;
+        height: 52px;
+    }
+
+    .welcome-text h3 {
+        font-size: 18px;
+    }
+}

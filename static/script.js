@@ -1,0 +1,31 @@
+const langSelect = document.getElementById("lang");
+const welcomeMessage = document.getElementById("welcome-message");
+
+const greetings = {
+    "en-IN": {
+        heading: "Vanakkam! Welcome to Yojana Mitra.",
+        message: "I'm here to help you check whether a government scheme or offer is genuine. Speak to me or show me your documents!"
+    },
+
+    "ta-IN": {
+        heading: "வணக்கம்! யோஜனா மித்ராவிற்கு வரவேற்கிறோம்.",
+        message: "அரசு திட்டங்கள் மற்றும் சலுகைகள் உண்மையானவையா என்பதைச் சரிபார்க்க நான் உதவுகிறேன். என்னிடம் பேசுங்கள் அல்லது உங்கள் ஆவணங்களைக் காட்டுங்கள்!"
+    },
+
+    "hi-IN": {
+        heading: "नमस्ते! योजना मित्र में आपका स्वागत है।",
+        message: "मैं सरकारी योजनाओं और प्रस्तावों की सच्चाई जाँचने में आपकी मदद करूँगा। मुझसे बात करें या अपने दस्तावेज़ दिखाएँ!"
+    }
+};
+
+function updateWelcomeMessage() {
+    const selectedLanguage = langSelect.value;
+    const greeting = greetings[selectedLanguage];
+
+    welcomeMessage.querySelector("h3").textContent = greeting.heading;
+    welcomeMessage.querySelector("p").textContent = greeting.message;
+}
+
+langSelect.addEventListener("change", updateWelcomeMessage);
+
+updateWelcomeMessage();
