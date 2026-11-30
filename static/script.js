@@ -29,3 +29,46 @@ function updateWelcomeMessage() {
 langSelect.addEventListener("change", updateWelcomeMessage);
 
 updateWelcomeMessage();
+// Get the microphone and chat elements from HTML
+const micBtn = document.getElementById("mic");
+const chatBox = document.getElementById("chat");
+
+// Get the photo upload input
+const photoInput = document.getElementById("photo");
+// Check whether the browser supports speech recognition
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+
+
+if (!SpeechRecognition) {
+    micBtn.textContent = "Voice not supported";
+    micBtn.disabled = true;
+} else {
+    const recognizer = new SpeechRecognition();
+
+    // What happens when the microphone button is clicked
+    micBtn.onclick = () => {
+        recognizer.lang = langSelect.value;
+        recognizer.start();
+        micBtn.textContent = "Listening...";
+    };
+
+    // What happens when speech is recognised
+    recognizer.onresult = (event) => {
+        micBtn.textContent = "🎤 Tap to speak";
+
+        const userText = event.results[0][0].transcript;
+
+        addBubble(userText, "user");
+    };
+}
+function addBubble(text, cls) {
+    const div = document.createElement("div");
+
+    div.className = "bubble " + cls;
+    div.textContent = text;
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
