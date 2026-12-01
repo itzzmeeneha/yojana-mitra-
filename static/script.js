@@ -50,6 +50,7 @@ if (!SpeechRecognition) {
     // What happens when the microphone button is clicked
     micBtn.onclick = () => {
         recognizer.lang = langSelect.value;
+        micBtn.classList.add("listening");
         recognizer.start();
         micBtn.textContent = "Listening...";
     };
@@ -62,6 +63,7 @@ if (!SpeechRecognition) {
 
         addBubble(userText, "user");
         askMitra(userText, null);
+        micBtn.classList.remove("listening");
     };
 }
 // Remember the conversation

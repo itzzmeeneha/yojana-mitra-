@@ -401,3 +401,6 @@ select {
         font-size: 18px;
     }
 }
+#mic.listening {
+    background: #D9534F;
+}
