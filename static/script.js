@@ -61,7 +61,62 @@ if (!SpeechRecognition) {
         const userText = event.results[0][0].transcript;
 
         addBubble(userText, "user");
+        askMitra(userText, null);
     };
+}
+// Remember the conversation
+let history = [];
+let lastReply = "";
+// Make Mitra speak its reply
+function speak(text) {
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = langSelect.value;
+
+    speechSynthesis.speak(utterance);
+}
+// Send the user's question to the backend
+async function askMitra(text, image) {
+    addBubble("Thinking...", "bot thinking");
+
+    try {
+        const res = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: text,
+                image: image,
+                language: langSelect.value,
+                history: history
+            })
+        });
+
+        const data = await res.json();
+
+        document.querySelector(".thinking")?.remove();
+
+        addBubble(data.reply, "bot");
+
+        speak(data.reply);
+
+        lastReply = data.reply;
+
+        showVerdict(data.verdict, data.flags);
+
+        history.push(
+            { role: "user", text: text || "[photo]" },
+            { role: "model", text: data.reply }
+        );
+
+    } catch (error) {
+        document.querySelector(".thinking")?.remove();
+        addBubble("Sorry, something went wrong. Please try again.", "bot");
+        console.error("Error:", error);
+    }
 }
 function addBubble(text, cls) {
     const div = document.createElement("div");
