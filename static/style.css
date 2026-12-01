@@ -404,3 +404,24 @@ select {
 #mic.listening {
     background: #D9534F;
 }
+#repeat {
+    display: block;
+    margin: 15px auto;
+    padding: 14px 24px;
+    background-color: #E8EEF8;
+    color: #172B4D;
+    border: 2px solid #172B4D;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#repeat:hover {
+    background-color: #D5E1F2;
+}
+
+#repeat:active {
+    transform: scale(0.97);
+}

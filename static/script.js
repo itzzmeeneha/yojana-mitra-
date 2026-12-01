@@ -69,6 +69,13 @@ if (!SpeechRecognition) {
 // Remember the conversation
 let history = [];
 let lastReply = "";
+const repeatBtn = document.getElementById("repeat");
+
+repeatBtn.onclick = () => {
+    if (lastReply) {
+        speak(lastReply);
+    }
+};
 // Make Mitra speak its reply
 function speak(text) {
     speechSynthesis.cancel();
