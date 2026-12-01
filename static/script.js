@@ -127,6 +127,23 @@ async function askMitra(text, image) {
         console.error("Error:", error);
     }
 }
+document.getElementById("example1").onclick = () => {
+    const text = "An agent wants ₹500 per month for a pension. Is it genuine?";
+    addBubble(text, "user");
+    askMitra(text, null);
+};
+
+document.getElementById("example2").onclick = () => {
+    const text = "Someone asked me for my OTP. What should I do?";
+    addBubble(text, "user");
+    askMitra(text, null);
+};
+
+document.getElementById("example3").onclick = () => {
+    const text = "Is Ayushman Bharat a government scheme?";
+    addBubble(text, "user");
+    askMitra(text, null);
+};
 function addBubble(text, cls) {
     const div = document.createElement("div");
 

@@ -425,3 +425,32 @@ select {
 #repeat:active {
     transform: scale(0.97);
 }
+.examples {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.example-btn {
+    width: 100%;
+    max-width: 420px;
+    padding: 16px 20px;
+    background-color: #E8EEF8;
+    color: #172B4D;
+    border: 2px solid #172B4D;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.example-btn:hover {
+    background-color: #D5E1F2;
+}
+
+.example-btn:active {
+    transform: scale(0.98);
+}
