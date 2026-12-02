@@ -18,6 +18,101 @@ const greetings = {
     }
 };
 
+// All the button and heading text, in each language
+const pageText = {
+    "en-IN": {
+        tagline: "Before you sign, ask Mitra.",
+        trust1: "Free to use",
+        trust2: "Tamil · Hindi · English",
+        trust3: "Never asks for OTP or PIN",
+        footer: "Mitra helps you check. Always confirm at your bank or the official helpline before you pay.",
+        chooseLang: "Choose your language",
+        micIdle: "Tap to speak",
+        micListening: "Listening… Tap to stop",
+        micHint: "Tap the button and ask your question.",
+        repeat: "🔁 Repeat last answer",
+        examplesTitle: "Not sure what to ask?",
+        examplesText: "Tap one of these questions to try.",
+        examples: [
+            { label: "Agent wants ₹500/month for pension", ask: "An agent wants ₹500 per month for a pension. Is it genuine?" },
+            { label: "Someone asked me for my OTP", ask: "Someone asked me for my OTP. What should I do?" },
+            { label: "Is Ayushman Bharat a government scheme?", ask: "Is Ayushman Bharat a government scheme?" }
+        ],
+        papersTitle: "Show me the papers",
+        papersText: "Have a scheme document? Upload a photo so Mitra can help explain it.",
+        papersButton: "📄 Show me the papers",
+        shareTitle: "Share with your family",
+        shareText: "Let your family know what Mitra found about this scheme.",
+        shareButton: "Send to family →",
+        thinking: "Thinking…",
+        readingDoc: "Reading your document…",
+        sentPhoto: "📄 Sent a photo of the papers"
+    },
+
+    "ta-IN": {
+        tagline: "கையெழுத்திடும் முன், மித்ராவிடம் கேளுங்கள்.",
+        trust1: "இலவசம்",
+        trust2: "தமிழ் · हिंदी · English",
+        trust3: "OTP, PIN ஒருபோதும் கேட்காது",
+        footer: "மித்ரா சரிபார்க்க உதவுகிறது. பணம் கட்டும் முன் உங்கள் வங்கி அல்லது அதிகாரப்பூர்வ உதவி எண்ணில் உறுதிப்படுத்துங்கள்.",
+        chooseLang: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+        micIdle: "பேச தொடவும்",
+        micListening: "கேட்கிறேன்… நிறுத்த தொடவும்",
+        micHint: "பொத்தானைத் தொட்டு உங்கள் கேள்வியைக் கேளுங்கள்.",
+        repeat: "🔁 பதிலை மீண்டும் கேட்க",
+        examplesTitle: "என்ன கேட்பது என்று தெரியவில்லையா?",
+        examplesText: "இவற்றில் ஒரு கேள்வியைத் தொடவும்.",
+        examples: [
+            { label: "ஓய்வூதியத்திற்கு ஏஜென்ட் மாதம் ₹500 கேட்கிறார்", ask: "ஓய்வூதியத்திற்கு ஒரு ஏஜென்ட் மாதம் ₹500 கேட்கிறார். இது உண்மையா?" },
+            { label: "ஒருவர் என் OTP-ஐக் கேட்டார்", ask: "ஒருவர் என் OTP-ஐக் கேட்டார். நான் என்ன செய்ய வேண்டும்?" },
+            { label: "ஆயுஷ்மான் பாரத் அரசு திட்டமா?", ask: "ஆயுஷ்மான் பாரத் அரசு திட்டமா?" }
+        ],
+        papersTitle: "ஆவணங்களைக் காட்டுங்கள்",
+        papersText: "திட்டக் காகிதத்தின் புகைப்படத்தை அனுப்புங்கள். மித்ரா அதை எளிதாக விளக்கும்.",
+        papersButton: "📄 ஆவணத்தைக் காட்டுங்கள்",
+        shareTitle: "குடும்பத்துடன் பகிருங்கள்",
+        shareText: "மித்ரா கண்டறிந்ததை உங்கள் குடும்பத்திற்குத் தெரியப்படுத்துங்கள்.",
+        shareButton: "குடும்பத்திற்கு அனுப்பு →",
+        thinking: "யோசிக்கிறேன்…",
+        readingDoc: "உங்கள் ஆவணத்தைப் படிக்கிறேன்…",
+        sentPhoto: "📄 ஆவணத்தின் புகைப்படம் அனுப்பப்பட்டது"
+    },
+
+    "hi-IN": {
+        tagline: "हस्ताक्षर करने से पहले, मित्र से पूछें।",
+        trust1: "मुफ़्त",
+        trust2: "தமிழ் · हिंदी · English",
+        trust3: "कभी OTP या PIN नहीं माँगता",
+        footer: "मित्र जाँचने में मदद करता है। पैसे देने से पहले अपने बैंक या सरकारी हेल्पलाइन से पुष्टि करें।",
+        chooseLang: "अपनी भाषा चुनें",
+        micIdle: "बोलने के लिए दबाएँ",
+        micListening: "सुन रहा हूँ… रोकने के लिए दबाएँ",
+        micHint: "बटन दबाएँ और अपना सवाल पूछें।",
+        repeat: "🔁 जवाब फिर से सुनें",
+        examplesTitle: "क्या पूछें, समझ नहीं आ रहा?",
+        examplesText: "इनमें से कोई एक सवाल दबाएँ।",
+        examples: [
+            { label: "एजेंट पेंशन के लिए हर महीने ₹500 माँग रहा है", ask: "एक एजेंट पेंशन के लिए हर महीने ₹500 माँग रहा है। क्या यह सही है?" },
+            { label: "किसी ने मुझसे मेरा OTP माँगा", ask: "किसी ने मुझसे मेरा OTP माँगा। मुझे क्या करना चाहिए?" },
+            { label: "क्या आयुष्मान भारत सरकारी योजना है?", ask: "क्या आयुष्मान भारत सरकारी योजना है?" }
+        ],
+        papersTitle: "कागज़ दिखाइए",
+        papersText: "योजना के कागज़ की फ़ोटो भेजें। मित्र उसे आसान भाषा में समझाएगा।",
+        papersButton: "📄 कागज़ दिखाइए",
+        shareTitle: "परिवार के साथ साझा करें",
+        shareText: "मित्र ने जो पाया, वह अपने परिवार को बताएँ।",
+        shareButton: "परिवार को भेजें →",
+        thinking: "सोच रहा हूँ…",
+        readingDoc: "आपका कागज़ पढ़ रहा हूँ…",
+        sentPhoto: "📄 कागज़ की फ़ोटो भेजी"
+    }
+};
+
+// Text for the chosen language
+function t(key) {
+    return (pageText[langSelect.value] || pageText["en-IN"])[key];
+}
+
 function updateWelcomeMessage() {
     const selectedLanguage = langSelect.value;
     const greeting = greetings[selectedLanguage];
@@ -26,9 +121,39 @@ function updateWelcomeMessage() {
     welcomeMessage.querySelector("p").textContent = greeting.message;
 }
 
-langSelect.addEventListener("change", updateWelcomeMessage);
+// Change every label on the page to the chosen language
+function updatePageLanguage() {
+    updateWelcomeMessage();
+    document.documentElement.lang = langSelect.value.slice(0, 2);
 
-updateWelcomeMessage();
+    document.querySelectorAll("[data-text]").forEach((el) => {
+        el.textContent = t(el.dataset.text);
+    });
+
+    t("examples").forEach((example, i) => {
+        document.getElementById("example" + (i + 1)).textContent = example.label;
+    });
+
+    document.getElementById("repeat").textContent = t("repeat");
+    setMicLabel();
+
+    // Highlight the chosen language button
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const chosen = btn.dataset.lang === langSelect.value;
+        btn.classList.toggle("active", chosen);
+        btn.setAttribute("aria-pressed", chosen);
+    });
+}
+
+// The big language buttons set the (hidden) dropdown
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.onclick = () => {
+        langSelect.value = btn.dataset.lang;
+        langSelect.dispatchEvent(new Event("change"));
+    };
+});
+
+langSelect.addEventListener("change", updatePageLanguage);
 // Get the microphone and chat elements from HTML
 const micBtn = document.getElementById("mic");
 const chatBox = document.getElementById("chat");
@@ -44,7 +169,7 @@ photoInput.addEventListener("change", () => {
     const reader = new FileReader();
 
     reader.onload = () => {
-        addBubble("📄 Sent a photo of the papers", "user");
+        addPhotoBubble(reader.result, file);
         askMitra("", reader.result);
         photoInput.value = "";
     };
@@ -64,6 +189,23 @@ let recognizer;
 let isListening = false;
 let isSpeaking = false;
 
+// Microphone drawing shown on the big button
+const MIC_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="9" y="2" width="6" height="12" rx="3"/>' +
+    '<path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>';
+
+// Show the right mic text for the chosen language
+function setMicLabel() {
+    if (!SpeechRecognition) return;
+    const label = document.createElement("span");
+    label.textContent = isListening ? t("micListening") : t("micIdle");
+    micBtn.innerHTML = MIC_ICON;
+    micBtn.appendChild(label);
+    micBtn.classList.toggle("listening", isListening);
+}
+
 if (!SpeechRecognition) {
     micBtn.textContent = "Voice not supported";
     micBtn.disabled = true;
@@ -78,13 +220,11 @@ if (!SpeechRecognition) {
         if (isListening) {
             isListening = false;
             recognizer.stop();
-            micBtn.textContent = "🎤 Tap to speak";
-            micBtn.classList.remove("listening");
+            setMicLabel();
         } else {
             recognizer.lang = langSelect.value;
             isListening = true;
-            micBtn.textContent = "Listening... Click to stop";
-            micBtn.classList.add("listening");
+            setMicLabel();
             recognizer.start();
         }
     };
@@ -116,8 +256,7 @@ if (!SpeechRecognition) {
             }
         }, 300);
     } else if (!isListening) {
-        micBtn.textContent = "🎤 Tap to speak";
-        micBtn.classList.remove("listening");
+        setMicLabel();
     }
 };
     // Handle microphone permission errors
@@ -127,8 +266,7 @@ if (!SpeechRecognition) {
             event.error === "service-not-allowed"
         ) {
             isListening = false;
-            micBtn.textContent = "🎤 Tap to speak";
-            micBtn.classList.remove("listening");
+            setMicLabel();
         }
     };
 }
@@ -218,7 +356,8 @@ async function speak(text) {
 }
 // Send the user's question to the backend
 async function askMitra(text, image) {
-    addBubble("Thinking...", "bot thinking");
+    const waiting = addBubble(image ? t("readingDoc") : t("thinking"), "bot thinking");
+    waiting.scrollIntoView({ behavior: "smooth", block: "center" });
 
     try {
         const res = await fetch("/chat", {
@@ -255,23 +394,14 @@ async function askMitra(text, image) {
         console.error("Error:", error);
     }
 }
-document.getElementById("example1").onclick = () => {
-    const text = "An agent wants ₹500 per month for a pension. Is it genuine?";
-    addBubble(text, "user");
-    askMitra(text, null);
-};
-
-document.getElementById("example2").onclick = () => {
-    const text = "Someone asked me for my OTP. What should I do?";
-    addBubble(text, "user");
-    askMitra(text, null);
-};
-
-document.getElementById("example3").onclick = () => {
-    const text = "Is Ayushman Bharat a government scheme?";
-    addBubble(text, "user");
-    askMitra(text, null);
-};
+// Example questions: ask in the chosen language
+[0, 1, 2].forEach((i) => {
+    document.getElementById("example" + (i + 1)).onclick = () => {
+        const text = t("examples")[i].ask;
+        addBubble(text, "user");
+        askMitra(text, null);
+    };
+});
 function addBubble(text, cls) {
     const div = document.createElement("div");
 
@@ -279,7 +409,33 @@ function addBubble(text, cls) {
     div.textContent = text;
 
     chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
+    div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return div;
+}
+
+// Shows a small preview of the uploaded photo (or the PDF's name) in the chat
+function addPhotoBubble(dataUrl, file) {
+    const div = document.createElement("div");
+    div.className = "bubble user photo-bubble";
+
+    if (file.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.alt = "";
+        div.appendChild(img);
+    } else {
+        const name = document.createElement("div");
+        name.className = "file-name";
+        name.textContent = "📄 " + file.name;
+        div.appendChild(name);
+    }
+
+    const caption = document.createElement("div");
+    caption.textContent = t("sentPhoto");
+    div.appendChild(caption);
+
+    chatBox.appendChild(div);
+    return div;
 }
 function addMitraResponse(reply, verdict, flags) {
     // Keep the previous verdict card, but give it a different ID
@@ -315,5 +471,9 @@ function addMitraResponse(reply, verdict, flags) {
         verdictBox.style.display = "none";
     }
 
-    chatBox.scrollTop = chatBox.scrollHeight;
+    // Bring Mitra's answer into view (helps on phones)
+    responseGroup.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+// Set all the text once the page has loaded
+updatePageLanguage();

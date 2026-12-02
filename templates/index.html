@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123C46">
 
     <title>Yojana Mitra</title>
 
@@ -13,102 +14,132 @@
 <body>
 
     <header>
-        <h1>Yojana Mitra</h1>
-        <p>Before you sign, ask Mitra.</p>
+        <div class="brand">
+            <div class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="34" height="34">
+                    <path d="M50 8 L83 21 V46 C83 68 69 84 50 94 C31 84 17 68 17 46 V21 Z" fill="#F2A541"/>
+                    <path d="M33 50 L45 62 L68 38" fill="none" stroke="#123C46" stroke-width="9"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>Yojana Mitra</h1>
+        </div>
+        <p class="tagline" data-text="tagline">Before you sign, ask Mitra.</p>
+
+        <ul class="trust-list">
+            <li data-text="trust1">Free to use</li>
+            <li data-text="trust2">Tamil · Hindi · English</li>
+            <li data-text="trust3">Never asks for OTP or PIN</li>
+        </ul>
     </header>
 
     <main>
 
-        <section>
-            <label for="lang">Choose your language:</label>
+        <!-- 1. Language: three big buttons, each written in its own script -->
+        <section class="language-card">
+            <p class="language-title" data-text="chooseLang">Choose your language</p>
 
-            <select id="lang">
+            <div class="lang-buttons" role="group" aria-label="Language">
+                <button class="lang-btn" data-lang="ta-IN" lang="ta"><span class="lang-letter">அ</span>தமிழ்</button>
+                <button class="lang-btn" data-lang="hi-IN" lang="hi"><span class="lang-letter">अ</span>हिंदी</button>
+                <button class="lang-btn" data-lang="en-IN" lang="en"><span class="lang-letter">A</span>English</button>
+            </div>
+
+            <!-- Hidden: the rest of the code still reads the language from here -->
+            <select id="lang" class="visually-hidden" tabindex="-1" aria-hidden="true">
                 <option value="en-IN">English</option>
                 <option value="ta-IN">Tamil</option>
                 <option value="hi-IN">Hindi</option>
             </select>
         </section>
 
-        <section id="chat">
+        <!-- 2. Talk to Mitra: the main action -->
+        <section class="voice-card">
+            <div class="mic-ring">
+                <button id="mic">🎤 Tap to speak</button>
+            </div>
+            <p class="mic-hint" data-text="micHint">Tap the button and ask your question.</p>
 
-    
-<div id="welcome-message" class="bubble bot">
-    <div class="welcome-content">
-        <div class="welcome-text">
-            <h3>Vanakkam! Welcome to Yojana Mitra.</h3>
-            <p>
-                I'm here to help you check whether a government
-                scheme or offer is genuine.
-                Speak to me or show me your documents!
-            </p>
-        </div>
+            <div class="voice-actions">
+                <label for="photo" class="upload-button" data-text="papersButton">📄 Show me the papers</label>
+                <button id="repeat">🔁 Repeat last answer</button>
+            </div>
+            <input type="file" id="photo" accept="image/*,.pdf,application/pdf">
+        </section>
 
-        <div class="welcome-icon">
-            <svg viewBox="0 0 100 100" width="76" height="76"
-                 xmlns="http://www.w3.org/2000/svg"
-                 aria-hidden="true">
-                <path d="M50 8 L83 21 V46
-                         C83 68 69 84 50 94
-                         C31 84 17 68 17 46 V21 Z"
-                      fill="#183B56"/>
-                <path d="M32 50 L44 62 L69 37"
-                      fill="none"
-                      stroke="#A3C4A8"
-                      stroke-width="8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-            </svg>
-        </div>
-    </div>
-</div>
+        <!-- 3. The conversation -->
+        <section id="chat" aria-live="polite">
 
+            <div id="welcome-message" class="bubble bot">
+                <div class="welcome-content">
+                    <div class="welcome-icon" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" width="44" height="44"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 8 L83 21 V46
+                                     C83 68 69 84 50 94
+                                     C31 84 17 68 17 46 V21 Z"
+                                  fill="#123C46"/>
+                            <path d="M33 50 L45 62 L68 38"
+                                  fill="none"
+                                  stroke="#F2A541"
+                                  stroke-width="9"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="welcome-text">
+                        <h3>Vanakkam! Welcome to Yojana Mitra.</h3>
+                        <p>
+                            I'm here to help you check whether a government
+                            scheme or offer is genuine.
+                            Speak to me or show me your documents!
+                        </p>
+                    </div>
+                </div>
+            </div>
 
-</section>
+        </section>
+
+        <!-- 4. Example questions -->
         <section>
-            <button id="mic">🎤 Tap to speak</button>
-            <button id="repeat">🔁 Repeat last answer</button>
             <div class="examples">
 
-    <div class="examples-heading">
-        <h3>Not sure what to ask?</h3>
-        <p>Try asking Mitra one of these questions to get started.</p>
-    </div>
+                <div class="examples-heading">
+                    <h3 data-text="examplesTitle">Not sure what to ask?</h3>
+                    <p data-text="examplesText">Tap one of these questions to try.</p>
+                </div>
 
-    <button class="example-btn" id="example1">
-        Agent wants ₹500/month for pension
-    </button>
+                <button class="example-btn" id="example1">
+                    Agent wants ₹500/month for pension
+                </button>
 
-    <button class="example-btn" id="example2">
-        Someone asked me for my OTP
-    </button>
+                <button class="example-btn" id="example2">
+                    Someone asked me for my OTP
+                </button>
 
-    <button class="example-btn" id="example3">
-        Is Ayushman Bharat a government scheme?
-    </button>
+                <button class="example-btn" id="example3">
+                    Is Ayushman Bharat a government scheme?
+                </button>
 
-</div>
-</section>
+            </div>
+        </section>
 
+        <!-- 5. Share with family -->
+        <div class="tools-grid">
 
-        <!-- Document upload card -->
-<section class="document-card">
-    <h2>📄 Show me the papers</h2>
-    <p>Have a scheme document? Upload a photo so Mitra can help explain it.</p>
+            <section class="family-card">
+                <div class="card-icon" aria-hidden="true">💬</div>
+                <h2 data-text="shareTitle">Share with your family</h2>
+                <p data-text="shareText">Let your family know what Mitra found about this scheme.</p>
+                <button id="share" data-text="shareButton">Send to family →</button>
+            </section>
 
-    <label for="photo" class="upload-button">
-        Choose a document
-    </label>
-    <input type="file" id="photo" accept="image/*,.pdf,application/pdf">
-</section>
-
-
-<!-- Family sharing card -->
-<section class="family-card">
-    <h2>Share with your family</h2>
-    <p>Let your family know what Mitra found about this scheme.</p>
-    <button id="share">Send to family →</button>
-</section>
+        </div>
     </main>
+
+    <footer>
+        <p data-text="footer">Mitra helps you check. Always confirm at your bank or the official helpline before you pay.</p>
+    </footer>
 
     <script src="/static/verdict.js"></script>
     <script src="/static/script.js"></script>
