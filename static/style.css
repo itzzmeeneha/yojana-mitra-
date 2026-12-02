@@ -425,35 +425,71 @@ select {
 #repeat:active {
     transform: scale(0.97);
 }
+/* Example questions section */
 .examples {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    margin: 20px auto;
+    gap: 14px;
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 24px;
+    background: #F7F9FC;
+    border: 1px solid #E5EAF2;
+    border-radius: 20px;
+    box-sizing: border-box;
 }
 
+/* Section heading */
+.examples-heading {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.examples-heading h3 {
+    color: #172B4D;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.examples-heading p {
+    color: #64748B;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Example question cards */
 .example-btn {
     width: 100%;
-    max-width: 420px;
-    padding: 16px 20px;
-    background-color: #E8EEF8;
-    color: #172B4D;
-    border: 2px solid #172B4D;
-    border-radius: 12px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+    color: #243B5A;
+    border: 1px solid #DCE4EF;
+    border-radius: 14px;
     font-size: 17px;
     font-weight: 600;
+    text-align: left;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(23, 43, 77, 0.04);
 }
 
 .example-btn:hover {
-    background-color: #D5E1F2;
+    background: #EDF3FC;
+    border-color: #8CA9D2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(23, 43, 77, 0.08);
 }
 
 .example-btn:active {
-    transform: scale(0.98);
+    transform: scale(0.99);
 }
+
+
+
 /* Keep each Mitra reply and its verdict together */
 .bot-response {
     display: flex;
