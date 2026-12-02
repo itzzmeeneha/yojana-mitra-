@@ -211,17 +211,43 @@ if (!SpeechRecognition) {
     micBtn.disabled = true;
 } else {
     recognizer = new SpeechRecognition();
-    // Stop listening by itself when the person stops speaking
-    recognizer.continuous = false;
-    recognizer.interimResults = false;
+    // Keep listening through short pauses; we decide when the person is done
+    recognizer.continuous = true;
+    recognizer.interimResults = true;   // see words while they are being said
+
+    // How long to wait after the last word before sending (elderly users pause a lot)
+    const SILENCE_MS = 3000;
+    let silenceTimer = null;
+    let heardText = "";
+    const micHint = document.querySelector(".mic-hint");
+
+    // Called when the person has finished (long pause, or they tapped the mic)
+    function finishListening() {
+        if (!isListening) return;
+        isListening = false;
+        clearTimeout(silenceTimer);
+        try {
+            recognizer.stop();
+        } catch (error) {
+            console.log("Microphone stop:", error);
+        }
+        setMicLabel();
+        micHint.textContent = t("micHint");
+
+        const userText = heardText.trim();
+        heardText = "";
+        if (userText) {
+            addBubble(userText, "user");
+            askMitra(userText, null);
+        }
+    }
 
     // Toggle microphone when clicked
     micBtn.onclick = () => {
         if (isListening) {
-            isListening = false;
-            recognizer.stop();
-            setMicLabel();
+            finishListening();   // tapping again sends what was heard so far
         } else {
+            heardText = "";
             recognizer.lang = langSelect.value;
             isListening = true;
             setMicLabel();
@@ -229,24 +255,24 @@ if (!SpeechRecognition) {
         }
     };
 
-    // Handle recognised speech
+    // Words arrive bit by bit; restart the 3-second wait after each one
     recognizer.onresult = (event) => {
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-            if (event.results[i].isFinal) {
-                const userText = event.results[i][0].transcript.trim();
+        if (!isListening) return;
 
-                if (userText) {
-                    addBubble(userText, "user");
-                    askMitra(userText, null);
-                }
-            }
+        let text = "";
+        for (let i = 0; i < event.results.length; i++) {
+            text += event.results[i][0].transcript + " ";
         }
+        heardText = text.replace(/\s+/g, " ").trim();
+        micHint.textContent = "“" + heardText + "”";   // show what Mitra heard
+
+        clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(finishListening, SILENCE_MS);
     };
 
-    // The browser stops the mic after a short silence: show "Tap to speak" again
+    // The browser can end the mic by itself (e.g. long silence): send what was heard
     recognizer.onend = () => {
-        isListening = false;
-        setMicLabel();
+        finishListening();
     };
     // Handle microphone permission errors
     recognizer.onerror = (event) => {
@@ -254,8 +280,8 @@ if (!SpeechRecognition) {
             event.error === "not-allowed" ||
             event.error === "service-not-allowed"
         ) {
-            isListening = false;
-            setMicLabel();
+            heardText = "";
+            finishListening();
         }
     };
 }
