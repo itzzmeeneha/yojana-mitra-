@@ -211,8 +211,8 @@ if (!SpeechRecognition) {
     micBtn.disabled = true;
 } else {
     recognizer = new SpeechRecognition();
-    // Keep listening continuously
-    recognizer.continuous = true;
+    // Stop listening by itself when the person stops speaking
+    recognizer.continuous = false;
     recognizer.interimResults = false;
 
     // Toggle microphone when clicked
@@ -243,22 +243,11 @@ if (!SpeechRecognition) {
         }
     };
 
-    // Restart if the browser ends recognition automatically
+    // The browser stops the mic after a short silence: show "Tap to speak" again
     recognizer.onend = () => {
-    if (isListening && !isSpeaking) {
-        setTimeout(() => {
-            if (isListening && !isSpeaking) {
-                try {
-                    recognizer.start();
-                } catch (error) {
-                    console.log("Microphone restart:", error);
-                }
-            }
-        }, 300);
-    } else if (!isListening) {
+        isListening = false;
         setMicLabel();
-    }
-};
+    };
     // Handle microphone permission errors
     recognizer.onerror = (event) => {
         if (
