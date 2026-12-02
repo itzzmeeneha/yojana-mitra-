@@ -454,3 +454,23 @@ select {
 .example-btn:active {
     transform: scale(0.98);
 }
+/* Keep each Mitra reply and its verdict together */
+.bot-response {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 80%;
+}
+
+/* Make the reply bubble fit inside its container */
+.bot-response .bubble.bot {
+    max-width: 100%;
+}
+
+/* Align the verdict directly below the reply */
+.bot-response #verdict {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 16px 0;
+}

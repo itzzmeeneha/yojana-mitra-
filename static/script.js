@@ -108,13 +108,11 @@ async function askMitra(text, image) {
 
         document.querySelector(".thinking")?.remove();
 
-        addBubble(data.reply, "bot");
+        addMitraResponse(data.reply, data.verdict, data.flags);
 
         speak(data.reply);
 
         lastReply = data.reply;
-
-        showVerdict(data.verdict, data.flags);
 
         history.push(
             { role: "user", text: text || "[photo]" },
@@ -151,5 +149,41 @@ function addBubble(text, cls) {
     div.textContent = text;
 
     chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+function addMitraResponse(reply, verdict, flags) {
+    // Keep the previous verdict card, but give it a different ID
+    const previousVerdict = document.getElementById("verdict");
+
+    if (previousVerdict) {
+        previousVerdict.id = "previous-verdict";
+    }
+
+    // Create one container for Mitra's reply and its verdict
+    const responseGroup = document.createElement("div");
+    responseGroup.className = "bot-response";
+
+    // Create Mitra's reply bubble
+    const replyBubble = document.createElement("div");
+    replyBubble.className = "bubble bot";
+    replyBubble.textContent = reply;
+
+    // Create a new verdict area for this reply
+    const verdictBox = document.createElement("div");
+    verdictBox.id = "verdict";
+
+    responseGroup.appendChild(replyBubble);
+    responseGroup.appendChild(verdictBox);
+
+    chatBox.appendChild(responseGroup);
+
+    // Use Christie's existing verdict function
+    showVerdict(verdict, flags);
+
+    // Hide the empty card when there is no verdict
+    if (!["green", "yellow", "red"].includes(verdict)) {
+        verdictBox.style.display = "none";
+    }
+
     chatBox.scrollTop = chatBox.scrollHeight;
 }
