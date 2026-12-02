@@ -143,8 +143,34 @@ repeatBtn.onclick = () => {
     }
 };
 // Make Mitra speak its reply
-function speak(text) {
+let currentAudio = null;
+let speakCount = 0;
+
+// Stop any voice that is still playing
+function stopSpeaking() {
     speechSynthesis.cancel();
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+    }
+}
+
+// Called when Mitra finishes speaking: turn the mic back on
+function doneSpeaking() {
+    isSpeaking = false;
+
+    if (isListening && recognizer) {
+        try {
+            recognizer.start();
+        } catch (error) {
+            console.log("Microphone resume:", error);
+        }
+    }
+}
+
+async function speak(text) {
+    stopSpeaking();
+    const myTurn = ++speakCount;
 
     isSpeaking = true;
 
@@ -156,25 +182,38 @@ function speak(text) {
         }
     }
 
+    // 1. Ask the server for the voice (same voice on every device)
+    try {
+        const res = await fetch("/speak", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text, language: langSelect.value })
+        });
+        if (!res.ok) throw new Error("server voice failed");
+
+        const blob = await res.blob();
+        if (myTurn !== speakCount) return;   // a newer reply started speaking
+
+        const audio = new Audio(URL.createObjectURL(blob));
+        currentAudio = audio;
+        audio.onended = () => {
+            URL.revokeObjectURL(audio.src);
+            if (myTurn === speakCount) doneSpeaking();
+        };
+        await audio.play();
+        return;
+    } catch (error) {
+        console.log("Using the device's voice instead:", error);
+        if (myTurn !== speakCount) return;
+    }
+
+    // 2. Backup: the device's own voice
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = langSelect.value;
-
-    utterance.onend = () => {
-        isSpeaking = false;
-
-        if (isListening && recognizer) {
-            try {
-                recognizer.start();
-            } catch (error) {
-                console.log("Microphone resume:", error);
-            }
-        }
-    };
-
+    utterance.onend = doneSpeaking;
     utterance.onerror = () => {
         isSpeaking = false;
     };
-
     speechSynthesis.speak(utterance);
 }
 // Send the user's question to the backend

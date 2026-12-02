@@ -1,5 +1,6 @@
-import os, json, base64
-from flask import Flask, render_template, request, jsonify
+import os, io, json, base64
+from flask import Flask, render_template, request, jsonify, send_file
+from gtts import gTTS
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -63,6 +64,31 @@ def chat():
         print("Error:", e)
         return jsonify({"reply": "Sorry, I could not answer right now. Please try again.",
                         "verdict": "none", "flags": []}), 500
+
+
+# Turns Mitra's reply into an MP3 so it sounds the same on every device
+VOICES = {
+    "en-IN": ("en", "co.in"),   # English with an Indian accent
+    "ta-IN": ("ta", "com"),
+    "hi-IN": ("hi", "com"),
+}
+
+
+@app.route("/speak", methods=["POST"])
+def speak():
+    data = request.get_json()
+    text = (data.get("text") or "").strip()
+    lang, tld = VOICES.get(data.get("language"), ("en", "co.in"))
+    if not text:
+        return jsonify({"error": "no text"}), 400
+    try:
+        audio = io.BytesIO()
+        gTTS(text, lang=lang, tld=tld).write_to_fp(audio)
+        audio.seek(0)
+        return send_file(audio, mimetype="audio/mpeg")
+    except Exception as e:
+        print("Voice error:", e)
+        return jsonify({"error": "voice failed"}), 500   # the page then uses the device's voice
 
 
 if __name__ == "__main__":
