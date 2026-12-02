@@ -35,6 +35,27 @@ const chatBox = document.getElementById("chat");
 
 // Get the photo upload input
 const photoInput = document.getElementById("photo");
+// Handle photo uploads
+photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        addBubble("📄 Sent a photo of the papers", "user");
+        askMitra("", reader.result);
+        photoInput.value = "";
+    };
+
+    reader.onerror = () => {
+        alert("Could not read the image. Please try again.");
+        photoInput.value = "";
+    };
+
+    reader.readAsDataURL(file);
+});
 
 // Check whether the browser supports speech recognition
 const SpeechRecognition =
