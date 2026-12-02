@@ -35,35 +35,80 @@ const chatBox = document.getElementById("chat");
 
 // Get the photo upload input
 const photoInput = document.getElementById("photo");
+
 // Check whether the browser supports speech recognition
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
-
-
+let recognizer;
+let isListening = false;
+let isSpeaking = false;
 
 if (!SpeechRecognition) {
     micBtn.textContent = "Voice not supported";
     micBtn.disabled = true;
 } else {
-    const recognizer = new SpeechRecognition();
+    recognizer = new SpeechRecognition();
+    // Keep listening continuously
+    recognizer.continuous = true;
+    recognizer.interimResults = false;
 
-    // What happens when the microphone button is clicked
+    // Toggle microphone when clicked
     micBtn.onclick = () => {
-        recognizer.lang = langSelect.value;
-        micBtn.classList.add("listening");
-        recognizer.start();
-        micBtn.textContent = "Listening...";
+        if (isListening) {
+            isListening = false;
+            recognizer.stop();
+            micBtn.textContent = "🎤 Tap to speak";
+            micBtn.classList.remove("listening");
+        } else {
+            recognizer.lang = langSelect.value;
+            isListening = true;
+            micBtn.textContent = "Listening... Click to stop";
+            micBtn.classList.add("listening");
+            recognizer.start();
+        }
     };
 
-    // What happens when speech is recognised
+    // Handle recognised speech
     recognizer.onresult = (event) => {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+                const userText = event.results[i][0].transcript.trim();
+
+                if (userText) {
+                    addBubble(userText, "user");
+                    askMitra(userText, null);
+                }
+            }
+        }
+    };
+
+    // Restart if the browser ends recognition automatically
+    recognizer.onend = () => {
+    if (isListening && !isSpeaking) {
+        setTimeout(() => {
+            if (isListening && !isSpeaking) {
+                try {
+                    recognizer.start();
+                } catch (error) {
+                    console.log("Microphone restart:", error);
+                }
+            }
+        }, 300);
+    } else if (!isListening) {
         micBtn.textContent = "🎤 Tap to speak";
-
-        const userText = event.results[0][0].transcript;
-
-        addBubble(userText, "user");
-        askMitra(userText, null);
         micBtn.classList.remove("listening");
+    }
+};
+    // Handle microphone permission errors
+    recognizer.onerror = (event) => {
+        if (
+            event.error === "not-allowed" ||
+            event.error === "service-not-allowed"
+        ) {
+            isListening = false;
+            micBtn.textContent = "🎤 Tap to speak";
+            micBtn.classList.remove("listening");
+        }
     };
 }
 // Remember the conversation
@@ -80,9 +125,34 @@ repeatBtn.onclick = () => {
 function speak(text) {
     speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    isSpeaking = true;
 
+    if (isListening && recognizer) {
+        try {
+            recognizer.stop();
+        } catch (error) {
+            console.log("Microphone pause:", error);
+        }
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = langSelect.value;
+
+    utterance.onend = () => {
+        isSpeaking = false;
+
+        if (isListening && recognizer) {
+            try {
+                recognizer.start();
+            } catch (error) {
+                console.log("Microphone resume:", error);
+            }
+        }
+    };
+
+    utterance.onerror = () => {
+        isSpeaking = false;
+    };
 
     speechSynthesis.speak(utterance);
 }
