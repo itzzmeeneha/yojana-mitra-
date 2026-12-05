@@ -5,6 +5,8 @@
 
 **A voice-first assistant that helps elderly people check suspicious "government scheme" offers before they pay money or sign paperwork.**
 
+**Live demo:** https://yojana-mitra-us.onrender.com
+
 Yojana Mitra lets users speak in **Tamil, Hindi, or English**, or share a photo of an offer document. It compares the offer with the project's list of verified government schemes, looks for warning signs, and explains what the user should do next in simple language.
 
 > **Important:** Yojana Mitra is a hackathon prototype, not a government service or an official verification authority. Its response is a preliminary safety check, not proof that an offer is genuine or fraudulent.
